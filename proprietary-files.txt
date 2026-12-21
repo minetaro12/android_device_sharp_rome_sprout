@@ -1,0 +1,3 @@
+# Recovery only. Keep the S2021 vendor, odm and oem partitions intact.
+# extract-files.sh takes this signed module from odm_b.img for the ramdisk.
+odm/lib/modules/synaptics_ts.ko

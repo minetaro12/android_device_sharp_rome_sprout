@@ -1,0 +1,15 @@
+diff --git a/target/product/security/Android.mk b/target/product/security/Android.mk
+--- a/target/product/security/Android.mk
++++ b/target/product/security/Android.mk
+@@ -5,7 +5,11 @@
+ include $(CLEAR_VARS)
+ 
+ LOCAL_MODULE := verity_key
++ifeq ($(TARGET_PRODUCT),lineage_rome_sprout_system)
++LOCAL_PREBUILT_MODULE_FILE := device/sharp/rome_sprout/prebuilt/verity_key
++else
+ LOCAL_SRC_FILES := $(LOCAL_MODULE)
++endif
+ LOCAL_MODULE_CLASS := ETC
+ LOCAL_MODULE_PATH := $(TARGET_ROOT_OUT)
+ 

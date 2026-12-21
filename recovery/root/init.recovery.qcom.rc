@@ -1,0 +1,9 @@
+# S2021 uses legacy android_usb.
+on init
+    setprop sys.usb.configfs 0
+    # S2021 kernel and lights.shlight both reference lcd-backlight.
+    write /sys/class/leds/lcd-backlight/brightness 200
+
+on fs
+    wait /dev/block/platform/soc/${ro.boot.bootdevice}
+    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice

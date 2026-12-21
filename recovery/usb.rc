@@ -1,0 +1,24 @@
+# Legacy android_usb has one FunctionFS instance. The common legacy actions
+# are replaced by tools/recovery.py in the exported recovery-as-boot image.
+on property:sys.usb.config=adb && property:sys.usb.configfs=0
+    write /sys/class/android_usb/android0/enable 0
+    write /sys/class/android_usb/android0/idVendor 18d1
+    write /sys/class/android_usb/android0/idProduct 4EE7
+    write /sys/class/android_usb/android0/functions adb
+    start adbd
+    setprop sys.usb.state ${sys.usb.config}
+
+on property:sys.usb.config=sideload && property:sys.usb.configfs=0
+    write /sys/class/android_usb/android0/enable 0
+    write /sys/class/android_usb/android0/idVendor 18d1
+    write /sys/class/android_usb/android0/idProduct 4EE7
+    write /sys/class/android_usb/android0/functions adb
+    setprop sys.usb.state ${sys.usb.config}
+
+on property:sys.usb.config=adb && property:sys.usb.configfs=0 && property:sys.usb.ffs.ready=1
+    write /sys/class/android_usb/android0/unlocked 1
+    write /sys/class/android_usb/android0/enable 1
+
+on property:sys.usb.config=sideload && property:sys.usb.configfs=0 && property:sys.usb.ffs.ready=1
+    write /sys/class/android_usb/android0/unlocked 1
+    write /sys/class/android_usb/android0/enable 1

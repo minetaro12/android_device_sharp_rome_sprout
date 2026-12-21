@@ -1,0 +1,16 @@
+# The vendor imports init.target.rc (mount_all), and ODM triggers its own
+# module loading. Only restore the legacy USB setup lost with stock product.
+on post-fs && property:ro.boot.usbconfigfs=false
+    mkdir /dev/usb-ffs 0770 shell shell
+    mkdir /dev/usb-ffs/adb 0770 shell shell
+    mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=2000
+    write /sys/class/android_usb/android0/f_ffs/aliases adb
+    write /sys/class/android_usb/android0/iManufacturer "SHARP Corporation"
+    write /sys/class/android_usb/android0/iProduct "S3-SH"
+    write /sys/class/android_usb/android0/iSerial ${ro.serialno}
+
+# Only act on an existing Android ADB request. Leave authorization and adbd
+# lifecycle to the platform, including during FDE startup.
+on property:sys.usb.config=adb && property:sys.usb.configfs=0 && property:sys.usb.ffs.ready=1
+    write /sys/class/android_usb/android0/unlocked 1
+    write /sys/class/android_usb/android0/enable 1
