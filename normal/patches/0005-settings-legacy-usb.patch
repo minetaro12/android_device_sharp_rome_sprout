@@ -1,0 +1,23 @@
+diff --git a/src/com/android/settings/connecteddevice/usb/UsbDetailsFunctionsController.java b/src/com/android/settings/connecteddevice/usb/UsbDetailsFunctionsController.java
+--- a/src/com/android/settings/connecteddevice/usb/UsbDetailsFunctionsController.java
++++ b/src/com/android/settings/connecteddevice/usb/UsbDetailsFunctionsController.java
+@@ -17,6 +17,7 @@
+ package com.android.settings.connecteddevice.usb;
+ 
+ import static android.hardware.usb.UsbPortStatus.DATA_ROLE_DEVICE;
++import static android.hardware.usb.UsbPortStatus.DATA_ROLE_NONE;
+ import static android.net.ConnectivityManager.TETHERING_USB;
+ 
+ import android.content.Context;
+@@ -96,7 +97,10 @@
+             Log.d(TAG, "refresh() connected : " + connected + ", functions : " + functions
+                     + ", powerRole : " + powerRole + ", dataRole : " + dataRole);
+         }
+-        if (!connected || dataRole != DATA_ROLE_DEVICE) {
++        // S3-SH: legacy USB gadgets without an IUsb HAL report DATA_ROLE_NONE.
++        // USB functions are still selectable while the device is connected.
++        if (!connected
++                || (dataRole != DATA_ROLE_DEVICE && dataRole != DATA_ROLE_NONE)) {
+             mProfilesContainer.setEnabled(false);
+         } else {
+             // Functions are only available in device mode

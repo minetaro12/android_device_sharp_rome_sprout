@@ -1,0 +1,13 @@
+diff --git a/cryptfshw/1.0/ICryptfsHw.hal b/cryptfshw/1.0/ICryptfsHw.hal
+--- a/cryptfshw/1.0/ICryptfsHw.hal
++++ b/cryptfshw/1.0/ICryptfsHw.hal
+@@ -17,8 +17,8 @@
+ package vendor.qti.hardware.cryptfshw@1.0;
+ 
+ interface ICryptfsHw {
++    setKey(string passwd, string enc_mode) generates (int32_t setKeyRet);
+     setIceParam(uint32_t flag) generates (int32_t setIceParamRet);
+-    setKey(string passwd, string enc_mode) generates (int32_t setKeyRet);
+     updateKey(string oldpw, string newpw, string enc_mode) generates (int32_t updateKeyRet);
+     clearKey() generates(int32_t clearKeyRet);
+ };

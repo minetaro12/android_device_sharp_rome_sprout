@@ -1,0 +1,28 @@
+diff --git a/audio/include/system/audio_config.h b/audio/include/system/audio_config.h
+--- a/audio/include/system/audio_config.h
++++ b/audio/include/system/audio_config.h
+@@ -33,18 +33,20 @@
+         char value[PROPERTY_VALUE_MAX] = {};
+         bool va_aosp = property_get_bool("ro.vendor.qti.va_aosp.support", false);
+         std::vector<std::string> ret;
++        // S3-SH: prefer the system image configuration so the Android 11
++        // system can override the Android 10 vendor audio policy.
+         if (property_get("ro.boot.product.vendor.sku", value, "") <= 0) {
+-            ret = std::vector<std::string>({"/odm/etc", "/vendor/etc", "/system/etc"});
++            ret = std::vector<std::string>({"/system/etc", "/odm/etc", "/vendor/etc"});
+         } else {
+             ret = std::vector<std::string>({
+-                    "/odm/etc",
++                    "/system/etc", "/odm/etc",
+                     std::string("/vendor/etc/audio/sku_") + value +
+                            (va_aosp ? "_qssi" : ""),
+                     std::string("/vendor/etc/audio/sku_") + value,
+-                    "/vendor/etc", "/system/etc"});
++                    "/vendor/etc"});
+         }
+         if (va_aosp) {
+-            ret.insert(ret.end() - 2, "/vendor/etc/audio");
++            ret.insert(ret.end() - 1, "/vendor/etc/audio");
+         }
+         return ret;
+     }();

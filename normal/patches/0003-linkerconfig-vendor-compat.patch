@@ -1,0 +1,23 @@
+diff --git a/contents/namespace/vendordefault.cc b/contents/namespace/vendordefault.cc
+--- a/contents/namespace/vendordefault.cc
++++ b/contents/namespace/vendordefault.cc
+@@ -108,8 +108,18 @@
+     ns.GetLink(ctx.GetSystemNamespaceName())
+         .AddSharedLib(
+             {Var("LLNDK_LIBRARIES_VENDOR"), Var("SANITIZER_DEFAULT_VENDOR")});
++    // S3-SH: the stock Android 10 vendor HALs (OMX/libgui_vendor/WFD) need
++    // these framework libraries in the vendor namespace.
++    ns.GetLink(ctx.GetSystemNamespaceName())
++        .AddSharedLib({"android.frameworks.bufferhub@1.0.so",
++                       "libbufferhub.so",
++                       "libbufferhubqueue.so",
++                       "libinput.so",
++                       "libpdx_default_transport.so"});
+     ns.GetLink("vndk").AddSharedLib({Var("VNDK_SAMEPROCESS_LIBRARIES_VENDOR"),
+-                                     Var("VNDK_CORE_LIBRARIES_VENDOR")});
++                                     Var("VNDK_CORE_LIBRARIES_VENDOR"),
++                                     "libgui.so",
++                                     "com.qualcomm.qti.wifidisplayhal@1.0.so"});
+     if (android::linkerconfig::modules::IsVndkInSystemNamespace()) {
+       ns.GetLink("vndk_in_system")
+           .AddSharedLib(Var("VNDK_USING_CORE_VARIANT_LIBRARIES"));

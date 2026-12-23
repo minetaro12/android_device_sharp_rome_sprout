@@ -1,0 +1,19 @@
+diff --git a/perfetto.rc b/perfetto.rc
+--- a/perfetto.rc
++++ b/perfetto.rc
+@@ -14,7 +14,6 @@
+ 
+ service traced /system/bin/traced
+     class late_start
+-    disabled
+     socket traced_consumer stream 0666 root root
+     socket traced_producer stream 0666 root root
+     user nobody
+@@ -23,7 +22,6 @@
+ 
+ service traced_probes /system/bin/traced_probes
+     class late_start
+-    disabled
+     user nobody
+     # Despite the "log" group below, traced_probes is whitelisted for log read
+     # access only on userdebug/eng via selinux (see traced_probes.te).
