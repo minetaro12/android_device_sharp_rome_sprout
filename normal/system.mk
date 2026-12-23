@@ -19,11 +19,18 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     ro.hardware.lights=shlight \
     ro.adb.nonblocking_ffs=false
 
-# Bring-up overrides for the Android 10 vendor software on Android 11.
+# Compatibility settings for the stock Android 10 vendor software.
 # product/build.prop is loaded after vendor/default.prop and vendor/build.prop.
+# - persist.sys.usb.config=adb keeps the legacy USB/ADB path stable during boot;
+#   mtp/ptp/rndis/midi are selectable at runtime.
+# - ro.build.version.release/security_patch match the stock vendor and TEE
+#   expectations (the stock Keymaster TA rejects Android 11 release values).
+# - ro.vndk.lite=false makes the Android 11 platform use the VNDK 29 snapshot
+#   while the vendor still advertises VNDK Lite 29.
+# - ro.adb.secure=1 keeps ADB key authorization enabled.
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.usb.config=adb \
-    ro.adb.secure=0 \
+    ro.adb.secure=1 \
     ro.build.version.release=10 \
     ro.build.version.security_patch=2020-12-01 \
     ro.vndk.lite=false

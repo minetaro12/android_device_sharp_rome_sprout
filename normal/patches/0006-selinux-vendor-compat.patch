@@ -1,0 +1,10 @@
+diff --git a/private/sharp_legacy_vendor_compat.te b/private/sharp_legacy_vendor_compat.te
+new file mode 100644
+--- /dev/null
++++ b/private/sharp_legacy_vendor_compat.te
+@@ -0,0 +1,5 @@
++# Stock Android 10 SHARP daemons (display_process, shlogd) are trusted vendor
++# subjects; display_process polls hwservicemanager.ready. Allow read-only
++# property-file access (open/read/getattr/map) so Android 11 platform policy
++# does not deny it every second and exhaust the audit rate limit.
++allow mlstrustedsubject hwservicemanager_prop:file { read open getattr map };

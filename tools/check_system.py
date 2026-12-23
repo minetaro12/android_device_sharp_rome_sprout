@@ -104,7 +104,8 @@ def product():
     require('android.hardware.audio.common@2.0-util:32' in normal, 'missing ARM32 audio utility')
     require(not re.search(r'^\s*(mount_all|insmod|setenforce|start adbd|setprop sys.usb.config)\b',rc,re.M),
             'duplicate mounts, module loading or forced USB')
-    require('ro.adb.secure=0' not in normal, 'ADB authorization')
+    require('ro.adb.secure=0' not in normal and 'ro.adb.secure=1' in normal,
+            'ADB authorization')
     for path in ('device.mk','normal/system.mk','recovery/modules.mk'):
         for file in re.findall(r'device/sharp/rome_sprout/([^: ]+):', (ROOT/path).read_text()):
             require((ROOT/file).is_file(), 'missing PRODUCT_COPY_FILES source: '+file)
